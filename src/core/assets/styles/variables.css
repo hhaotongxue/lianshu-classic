@@ -1,0 +1,239 @@
+/* ================================================
+   炼书系统 - 设计系统变量
+   Design System Variables for LianShu
+   ================================================ */
+
+:root {
+  /* ===== 主品牌色 Primary Brand Colors ===== */
+  /* LeetCode 风格：明亮、高饱和度 */
+  --color-primary: #ff6b4a;
+  --color-primary-rgb: 255, 107, 74;
+  --color-primary-light: #ff8c6e;
+  --color-primary-dark: #ff5533;
+
+  /* ===== 修炼类型色 Cultivation Type Colors ===== */
+  /* 炼体 - 青绿色 Body - Teal Green（高饱和度） */
+  --color-lian-ti: #00C896;
+  --color-lian-ti-rgb: 0, 200, 150;
+  --color-lian-ti-light: #2dd4aa;
+  --color-lian-ti-bg: rgba(0, 200, 150, 0.12);
+
+  /* 炼技 - 天蓝色（原炼术） Skill - Sky Blue（高饱和度） */
+  --color-lian-ji: #0ea5e9;
+  --color-lian-ji-rgb: 14, 165, 233;
+  --color-lian-ji-light: #38bdf8;
+  --color-lian-ji-bg: rgba(14, 165, 233, 0.12);
+
+  /* 炼神 - 亮紫色 Mind - Vibrant Purple（高饱和度） */
+  --color-lian-shen: #a855f7;
+  --color-lian-shen-rgb: 168, 85, 247;
+  --color-lian-shen-light: #c084fc;
+  --color-lian-shen-bg: rgba(168, 85, 247, 0.12);
+
+  /* ===== 语义色 Semantic Colors ===== */
+  /* LeetCode 风格：高饱和度、醒目 */
+  --color-success: #00C896;
+  --color-warning: #FFB800;
+  --color-error: #FF4757;
+  --color-info: #0ea5e9;
+
+  /* ===== 中性色（浅色主题） Neutral Colors (Light Theme) ===== */
+  /* LeetCode 风格：明亮、高对比度 */
+  --color-text-primary: #262626;
+  --color-text-secondary: #595959;
+  --color-text-tertiary: #8c8c8c;
+  /* Refined Backgrounds */
+  --color-bg-page: #ffffff;
+  /* Reverted to white */
+  --color-bg-card: #ffffff;
+  --color-bg-card-rgb: 255, 255, 255;
+  /* White Card Background */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #ffffff;
+  --color-border: #f2f2f2;
+  /* User requested border color */
+  --color-divider: #f0f0f0;
+
+  /* ===== 闪念页面主题色 Flash Page Theme Colors ===== */
+  /* 主题绿色 */
+  --color-flash-primary: #5D7A68;
+  --color-flash-primary-rgb: 93, 122, 104;
+  --color-flash-primary-hover: #4a6254;
+  /* 背景色 */
+  --color-flash-bg: #F5F5F1;
+
+  /* Refined Hover Backgrounds */
+  --color-bg-hover: rgba(0, 0, 0, 0.02);
+  --color-bg-active: #eef0f0;
+
+  /* ===== 字体系统 Typography System ===== */
+  --font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Font Sizes */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 15px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ===== 间距系统 Spacing System ===== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-base: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 48px;
+
+  /* ===== 圆角系统 Border Radius System ===== */
+  /* ===== 圆角系统 Border Radius System ===== */
+  /* LeetCode 风格：更圆润 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ===== 阴影系统 Shadow System ===== */
+  /* LeetCode 风格：更明显的阴影，增强层次感 */
+  /* ===== 阴影系统 Shadow System ===== */
+  /* LeetCode 风格：更柔和、弥散 */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 4px 6px -2px rgba(0, 0, 0, 0.01);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.04), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+
+  /* ===== 动画系统 Animation System ===== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== Z-index系统 Z-index System ===== */
+  --z-dropdown: 1000;
+  --z-modal: 1002;
+  --z-toast: 1004;
+  --z-tooltip: 1006;
+
+  /* ===== 旧版兼容变量（逐步废弃） Legacy Variables (Deprecating) ===== */
+  /* 保留以下变量以确保向后兼容，将在后续阶段逐步移除 */
+  --primary: var(--color-primary);
+  --primary-rgb: var(--color-primary-rgb);
+  --secondary: var(--color-primary-light);
+  --secondary-rgb: 255, 157, 126;
+
+  /* 炼体兼容变量 */
+  --primary-lian-ti: var(--color-lian-ti);
+  --primary-lian-ti-rgb: var(--color-lian-ti-rgb);
+  --secondary-lian-ti: var(--color-lian-ti-light);
+  --secondary-lian-ti-rgb: 45, 212, 170;
+  --bg-lian-ti: var(--color-lian-ti-bg);
+
+  /* 炼技兼容变量（原炼术） */
+  --primary-lian-ji: var(--color-lian-ji);
+  --primary-lian-ji-rgb: var(--color-lian-ji-rgb);
+  --secondary-lian-ji: var(--color-lian-ji-light);
+  --secondary-lian-ji-rgb: 56, 189, 248;
+  --bg-lian-ji: var(--color-lian-ji-bg);
+  /* 旧变量名（炼术）映射到新变量名（炼技） */
+  --primary-lian-shu: var(--color-lian-ji);
+  --primary-lian-shu-rgb: var(--color-lian-ji-rgb);
+  --secondary-lian-shu: var(--color-lian-ji-light);
+  --secondary-lian-ji-rgb: 56, 189, 248;
+  --bg-lian-shu: var(--color-lian-ji-bg);
+
+  /* 炼神兼容变量 */
+  --primary-lian-shen: var(--color-lian-shen);
+  --primary-lian-shen-rgb: var(--color-lian-shen-rgb);
+  --secondary-lian-shen: var(--color-lian-shen-light);
+  --secondary-lian-shen-rgb: 192, 132, 252;
+  --bg-lian-shen: var(--color-lian-shen-bg);
+
+  /* 中性色兼容变量 */
+  --light-gray: var(--color-bg-tertiary);
+  --light-gray-rgb: 247, 247, 248;
+  --dark-gray: var(--color-text-secondary);
+  --gray: var(--color-text-tertiary);
+  --text: var(--color-text-primary);
+  --background: var(--color-bg-primary);
+}
+
+/* ===== 深色主题 Dark Theme ===== */
+.dark-theme {
+  /* 中性色 - 深色主题（Notion 风格：纯灰度，无蓝色调） */
+  --color-text-primary: #d0d3d8;
+  --color-text-secondary: #9b9b9b;
+  --color-text-tertiary: #6b6b6b;
+  --color-bg-page: #191919;
+  --color-bg-card: #202020;
+  --color-bg-card-rgb: 32, 32, 32;
+  --color-bg-primary: #191919;
+  --color-bg-secondary: #202020;
+  --color-bg-tertiary: #2a2a2a;
+  --color-border: #2f2f2f;
+  --color-divider: #3a3a3a;
+  --color-bg-active: #2e2e2e;
+
+  /* 深色模式下调整主色亮度（保持高饱和度） */
+  --color-primary: #ff8c6e;
+  --color-primary-dark: #ff6b4a;
+  --color-lian-ti: #2dd4aa;
+  --color-lian-ji: #38bdf8;
+  --color-lian-shen: #c084fc;
+
+  /* 旧版兼容变量（纯灰度） */
+  --light-gray: #2a2a2a;
+  --light-gray-rgb: 42, 42, 42;
+  --dark-gray: #9b9b9b;
+  --gray: #6b6b6b;
+  --text: #d0d3d8;
+  --background: var(--color-bg-primary);
+}
+
+/* 统一使用 .dark 类来应用深色主题，保持与 .dark-theme 一致的现代化配色 */
+.dark {
+  /* 中性色 - 深色主题（Notion 风格：纯灰度，无蓝色调） */
+  --color-text-primary: #d0d3d8;
+  --color-text-secondary: #9b9b9b;
+  --color-text-tertiary: #6b6b6b;
+  --color-bg-page: #191919;
+  --color-bg-card: #202020;
+  --color-bg-card-rgb: 32, 32, 32;
+  --color-bg-primary: #191919;
+  --color-bg-secondary: #202020;
+  --color-bg-tertiary: #2a2a2a;
+  --color-border: #2f2f2f;
+  --color-divider: #3a3a3a;
+  --color-bg-active: #2e2e2e;
+
+  /* 深色模式下调整主色亮度（保持高饱和度） */
+  --color-primary: #ff8c6e;
+  --color-primary-dark: #ff6b4a;
+  --color-lian-ti: #2dd4aa;
+  --color-lian-ji: #38bdf8;
+  --color-lian-shen: #c084fc;
+
+  /* 旧版兼容变量（纯灰度） */
+  --light-gray: #2a2a2a;
+  --light-gray-rgb: 42, 42, 42;
+  --dark-gray: #9b9b9b;
+  --gray: #6b6b6b;
+  --text: #d0d3d8;
+  --background: var(--color-bg-primary);
+}

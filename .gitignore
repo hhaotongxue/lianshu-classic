@@ -1,0 +1,56 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+# Vite 临时配置文件
+vite.config.ts.timestamp-*.mjs
+
+.env
+.env.*
+!.env.example
+.claude/
+.baoyu-skills/.env
+
+# npm 私仓配置（包含认证 token）
+.npmrc
+
+# 本地数据库文件
+*.db
+*.db-shm
+*.db-wal
+src-tauri/*.db
+src-tauri/*.db-shm
+src-tauri/*.db-wal
+
+# Tauri 配置备份文件
+src-tauri/tauri.conf.json.backup
+
+# Server 构建产物
+src-tauri/resources/server-dist.js

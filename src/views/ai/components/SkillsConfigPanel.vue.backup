@@ -1,0 +1,57 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import {
+  Sparkles,
+  Upload,
+  Trash2,
+  FileText,
+  CheckCircle2,
+  AlertCircle,
+  FolderOpen
+} from 'lucide-vue-next';
+import { ElMessage } from 'element-plus';
+import {
+  getSkillsList,
+  saveSkill,
+  deleteSkill as deleteSkillAPI,
+  ensureAgentServerRunning,
+  type Skill as APISkill
+} from '@/api/agent/agentApi';
+
+// 类型定义（扩展 API 类型）
+interface Skill extends Omit<APISkill, 'updatedAt'> {
+  description?: string;
+  version?: string;
+  author?: string;
+  enabled: boolean;
+  createTime?: number;
+}
+
+// 状态
+const skills = ref<Skill[]>([]);
+const isImporting = ref(false);
+const isLoading = ref(false);
+const fileInputRef = ref<HTMLInputElement | null>(null);
+
+// 初始化数据
+onMounted(async () => {
+  await loadSkills();
+});
+
+// 从后端加载 Skills
+const loadSkills = async () => {
+  try {
+    isLoading.value = true;
+
+    // 确保 Agent Server 运行
+    await ensureAgentServerRunning();
+
+    // 获取 Skills 列表
+    const response = await getSkillsList();
+
+    if (response.success && response.skills) {
+      // 转换数据格式
+      skills.value = response.skills.map(skill => ({
+        id: skill.id,
+        name: skill.name,
+        content: skill.content,

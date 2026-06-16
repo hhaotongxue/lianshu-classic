@@ -1,0 +1,125 @@
+{
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "close": "Close",
+    "submit": "Submit",
+    "reset": "Reset",
+    "loading": "Loading...",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+    "theme": "Theme",
+    "language": "Language",
+    "logout": "Logout"
+  },
+  "nav": {
+    "home": "Home",
+    "cultivation": "Cultivation",
+    "universe": "Universe",
+    "world": "Universe",
+    "settings": "Settings",
+    "profile": "Profile",
+    "myHomepage": "My Homepage",
+    "logout": "Logout"
+  },
+  "cultivation": {
+    "checkIn": "Cultivation Check-in",
+    "chartTest": "Chart Test",
+    "dailyLog": "Daily Log",
+    "books": "Books",
+    "bookshelf": "My Bookshelf",
+    "noteBook": "NoteBook",
+    "addNewBook": "Add New Book",
+    "deleteBook": "Delete Book",
+    "confirmDeleteBook": "Are you sure you want to delete \"{name}\"?",
+    "deleteBookWarning": "This action cannot be undone. All contents in the book will be permanently deleted.",
+    "todo": "To-Do",
+    "history": "History",
+    "statistics": "Statistics",
+    "lianTi": "Body",
+    "lianJi": "Skill",
+    "lianShen": "Mind",
+    "createCheckIn": "Create Check-in",
+    "checkInTitle": "Check-in Title",
+    "checkInType": "Check-in Type",
+    "checkInDescription": "Description",
+    "importance": "Importance",
+    "reminder": "Reminder",
+    "selectType": "Select Type",
+    "all": "All"
+  },
+  "checkIn": {
+    "today": "Today's Check-ins",
+    "completed": "Completed",
+    "pending": "Pending",
+    "flexible": "Flexible",
+    "fixed": "Fixed",
+    "selectedDays": "Selected Days",
+    "habitScore": "Habit Score",
+    "completedAt": "Completed At",
+    "noCheckIns": "No check-ins yet",
+    "createFirst": "Create your first check-in!"
+  },
+  "books": {
+    "myBooks": "My Books",
+    "addBook": "Add Book",
+    "bookTitle": "Title",
+    "bookAuthor": "Author",
+    "bookCategory": "Category",
+    "bookStatus": "Status",
+    "reading": "Reading",
+    "finished": "Finished",
+    "wishlist": "Want to Read",
+    "noBooks": "No books yet",
+    "addFirst": "Add your first book!"
+  },
+  "settings": {
+    "title": "Settings",
+    "personalInfo": "Personal Info",
+    "theme": "Theme",
+    "language": "Language",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "chinese": "中文",
+    "english": "English",
+    "notifications": "Notifications",
+    "privacy": "Privacy",
+    "about": "About"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginSuccess": "Login successful",
+    "registerSuccess": "Registration successful"
+  },
+  "home": {
+    "welcome": "Welcome to LianShu",
+    "slogan": "Build Your Path of Cultivation",
+    "features": {
+      "lianTi": {
+        "title": "Body",
+        "desc": "Strengthen physique, enhance physical fitness"
+      },
+      "lianJi": {
+        "title": "Skill",
+        "desc": "Learn skills, expand knowledge"
+      },
+      "lianShen": {
+        "title": "Mind",
+        "desc": "Cultivate mind, elevate spiritual realm"
+      }
+    }
+  }
+}

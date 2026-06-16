@@ -1,0 +1,41 @@
+/* 清新便签 - 小红书风格 */
+.xhs-card {
+  background: linear-gradient(180deg, #f0fff4 0%, #c6f6d5 100%);
+  position: relative;
+}
+
+.xhs-card::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 24px;
+  background: linear-gradient(135deg, #68d391 0%, #38a169 100%);
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.card-content {
+  color: #2d3748;
+  padding-top: 20px;
+}
+
+.card-content p:first-child {
+  font-size: 22px;
+  font-weight: 700;
+  color: #22543d;
+  border-bottom: 2px dashed #68d391;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-content p {
+  margin: 10px 0;
+}
+
+.card-content strong {
+  color: #38a169;
+  background: linear-gradient(180deg, transparent 60%, #c6f6d5 60%);
+}

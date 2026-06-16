@@ -1,0 +1,25 @@
+version: '1.0'
+name: branch-pipeline
+displayName: BranchPipeline
+triggers:
+  trigger: manual
+stages:
+  - name: compile
+    displayName: 编译
+    strategy: naturally
+    trigger: auto
+    steps:
+      - step: shell@agent
+        name: execute_shell
+        displayName: Shell 脚本执行
+        hostGroupID:
+          ID: lianshu
+          hostID:
+            - c921eca4-9607-4fed-9063-f94df9e4cdf6
+        scriptType: null
+        script:
+          - sh /data/deploy.sh
+        gitClone: false
+        notify: []
+        strategy:
+          retry: '0'

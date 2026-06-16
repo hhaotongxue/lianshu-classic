@@ -1,0 +1,126 @@
+{
+  "common": {
+    "confirm": "确认",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "search": "搜索",
+    "close": "关闭",
+    "submit": "提交",
+    "reset": "重置",
+    "loading": "加载中...",
+    "success": "成功",
+    "error": "错误",
+    "warning": "警告",
+    "info": "提示",
+    "theme": "主题",
+    "language": "语言",
+    "logout": "退出登录"
+  },
+  "nav": {
+    "home": "首页",
+    "cultivation": "修炼",
+    "universe": "大千世界",
+    "world": "大千世界",
+    "trajectory": "轨迹",
+    "settings": "设置",
+    "profile": "个人中心",
+    "myHomepage": "我的主页",
+    "logout": "退出登录"
+  },
+  "cultivation": {
+    "checkIn": "修炼打卡",
+    "chartTest": "图表测试",
+    "dailyLog": "日志回顾",
+    "books": "书架",
+    "bookshelf": "我的书架",
+    "noteBook": "知识库",
+    "addNewBook": "添加新书",
+    "deleteBook": "删除知识库",
+    "confirmDeleteBook": "确定要删除「{name}」吗？",
+    "deleteBookWarning": "此操作无法撤销，知识库中的所有内容将被永久删除。",
+    "todo": "待办",
+    "history": "历史",
+    "statistics": "统计",
+    "lianTi": "炼体",
+    "lianJi": "炼技",
+    "lianShen": "炼神",
+    "createCheckIn": "创建打卡",
+    "checkInTitle": "打卡标题",
+    "checkInType": "打卡类型",
+    "checkInDescription": "打卡描述",
+    "importance": "重要性",
+    "reminder": "提醒",
+    "selectType": "选择类型",
+    "all": "全部"
+  },
+  "checkIn": {
+    "today": "今日打卡",
+    "completed": "已完成",
+    "pending": "待完成",
+    "flexible": "灵活打卡",
+    "fixed": "固定打卡",
+    "selectedDays": "选定日期",
+    "habitScore": "习惯分数",
+    "completedAt": "完成时间",
+    "noCheckIns": "暂无打卡记录",
+    "createFirst": "创建你的第一个打卡吧！"
+  },
+  "books": {
+    "myBooks": "我的知识库",
+    "addBook": "添加知识库",
+    "bookTitle": "书名",
+    "bookAuthor": "作者",
+    "bookCategory": "分类",
+    "bookStatus": "状态",
+    "reading": "在读",
+    "finished": "已读完",
+    "wishlist": "想读",
+    "noBooks": "暂无知识库",
+    "addFirst": "添加你的第一本书吧！"
+  },
+  "settings": {
+    "title": "设置",
+    "personalInfo": "个人信息",
+    "theme": "主题",
+    "language": "语言",
+    "lightMode": "浅色模式",
+    "darkMode": "深色模式",
+    "chinese": "中文",
+    "english": "English",
+    "notifications": "通知",
+    "privacy": "隐私",
+    "about": "关于"
+  },
+  "auth": {
+    "login": "登录",
+    "register": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "forgotPassword": "忘记密码？",
+    "noAccount": "还没有账号？",
+    "hasAccount": "已有账号？",
+    "loginSuccess": "登录成功",
+    "registerSuccess": "注册成功"
+  },
+  "home": {
+    "welcome": "欢迎来到炼书",
+    "slogan": "打造你的修炼之路",
+    "features": {
+      "lianTi": {
+        "title": "炼体",
+        "desc": "增强体魄，提升身体素质"
+      },
+      "lianJi": {
+        "title": "炼技",
+        "desc": "学习技能，拓展知识"
+      },
+      "lianShen": {
+        "title": "炼神",
+        "desc": "修心养性，提升精神境界"
+      }
+    }
+  }
+}

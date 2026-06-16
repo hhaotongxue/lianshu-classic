@@ -1,0 +1,7 @@
+interface:
+  display_name: "自媒体内容诊断"
+  short_description: "给自媒体内容打分、分类并提出优化方案"
+  brand_color: "#F97316"
+  default_prompt: "Use $self-media-content-diagnosis to diagnose this self-media content and suggest how to make it more likely to gain reads, retention, interaction, and shares."
+policy:
+  allow_implicit_invocation: true

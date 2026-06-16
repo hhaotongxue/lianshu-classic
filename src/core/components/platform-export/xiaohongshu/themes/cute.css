@@ -1,0 +1,58 @@
+/* 甜美手账 - 小红书风格 */
+.xhs-card {
+  background: #fff5f7;
+  position: relative;
+  border: 3px solid #fed7e2;
+  border-radius: 16px;
+  margin: 8px;
+  height: calc(100% - 16px);
+  box-sizing: border-box;
+}
+
+.xhs-card::before {
+  content: '🎀';
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  font-size: 28px;
+}
+
+.xhs-card::after {
+  content: '✨';
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-size: 20px;
+}
+
+.card-content {
+  color: #4a4a4a;
+}
+
+.card-content p:first-child {
+  font-size: 22px;
+  font-weight: 700;
+  color: #d53f8c;
+  text-align: center;
+  padding: 8px 16px;
+  background: linear-gradient(90deg, transparent, #fed7e2, transparent);
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.card-content p {
+  position: relative;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.card-content p::before {
+  content: '♡';
+  position: absolute;
+  left: 0;
+  color: #ed64a6;
+}
+
+.card-content strong {
+  color: #d53f8c;
+}

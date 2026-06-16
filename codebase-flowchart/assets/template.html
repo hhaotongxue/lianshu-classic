@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  :root { --bg: #1a1b26; --surface: #24283b; --text: #c0caf5; --text-muted: #565f89; --accent: #7aa2f7; --border: #3b4261; }
+  [data-theme="light"] { --bg: #f5f5f5; --surface: #ffffff; --text: #1a1b26; --text-muted: #6b7280; --accent: #2563eb; --border: #d1d5db; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header h1 { font-size: 18px; font-weight: 600; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  .btn { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; transition: background 0.15s; }
+  .btn:hover { background: var(--border); }
+  .breadcrumb { display: flex; align-items: center; gap: 4px; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: 13px; flex-wrap: wrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb .sep { color: var(--text-muted); }
+  .breadcrumb .current { color: var(--text); font-weight: 500; }
+  .diagram-container { padding: 24px; display: flex; justify-content: center; overflow: auto; }
+  .diagram-title { text-align: center; padding: 16px 24px 0; font-size: 15px; color: var(--text-muted); }
+  .legend { padding: 8px 24px 16px; text-align: center; font-size: 12px; color: var(--text-muted); }
+  .legend span { margin: 0 8px; }
+  .tooltip { position: fixed; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-size: 12px; color: var(--text-muted); pointer-events: none; z-index: 100; display: none; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1 id="pageTitle">{{TITLE}}</h1>
+  <div class="controls">
+    <button class="btn" onclick="toggleTheme()" title="Toggle theme">Theme</button>
+    <button class="btn" onclick="goHome()" title="Home (H)">Home</button>
+  </div>
+</div>
+<div class="breadcrumb" id="breadcrumb"></div>
+<div class="diagram-title" id="diagramTitle"></div>
+<div class="diagram-container"><div id="mermaidTarget"></div></div>
+<div class="legend"><span>Click group nodes to drill down</span><span>Click leaf nodes to open in editor</span><span>Esc = Back | H = Home</span></div>
+<div class="tooltip" id="tooltip"></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+const CONFIG = {{CONFIG_JSON}};
+const EDITOR_SCHEMES = {
+  cursor: (p, l) => `cursor://file/${p}${l ? ':' + l : ''}`,
+  vscode: (p, l) => `vscode://file/${p}${l ? ':' + l : ''}`,
+  idea: (p, l) => `jetbrains://idea/navigate/reference?path=${p}${l ? '&line=' + l : ''}`,
+  webstorm: (p, l) => `jetbrains://webstorm/navigate/reference?path=${p}${l ? '&line=' + l : ''}`,
+  pycharm: (p, l) => `jetbrains://pycharm/navigate/reference?path=${p}${l ? '&line=' + l : ''}`,
+  goland: (p, l) => `jetbrains://goland/navigate/reference?path=${p}${l ? '&line=' + l : ''}`,
+  sublime: (p, l) => `subl://open?url=file://${p}${l ? '&line=' + l : ''}`
+};
+let currentDiagram = 'main';
+let navHistory = [];
+let renderCounter = 0;
+
+function getEditorUrl(link) {
+  const parts = link.split(':');
+  const filePath = parts.slice(0, -1).join(':') || parts[0];
+  const line = parts.length > 1 ? parts[parts.length - 1] : null;
+  const isLine = line && /^\d+$/.test(line);
+  const scheme = EDITOR_SCHEMES[CONFIG.editor] || EDITOR_SCHEMES.vscode;
+  return scheme(isLine ? filePath : link, isLine ? line : null);
+}
+
+function buildBreadcrumb() {
+  const bc = document.getElementById('breadcrumb');
+  const trail = [];
+  let key = currentDiagram;
+  while (key) {
+    trail.unshift(key);
+    key = CONFIG.diagrams[key] && CONFIG.diagrams[key].parent;
+  }
+  if (trail[0] !== 'main') trail.unshift('main');
+  const unique = [...new Set(trail)];
+  bc.innerHTML = unique.map((k, i) => {
+    const d = CONFIG.diagrams[k];
+    const label = d ? d.title || k : k;
+    if (i === unique.length - 1) return `<span class="current">${label}</span>`;
+    return `<a onclick="navigateTo('${k}')">${label}</a><span class="sep">/</span>`;
+  }).join('');
+}
+
+async function renderDiagram(key) {
+  const diagram = CONFIG.diagrams[key];
+  if (!diagram) return;
+  currentDiagram = key;
+  buildBreadcrumb();
+  document.getElementById('diagramTitle').textContent = diagram.title || '';
+  const target = document.getElementById('mermaidTarget');
+  renderCounter++;
+  const id = 'mermaid-' + renderCounter;
+  target.innerHTML = '';
+  try {
+    const { svg } = await mermaid.render(id, diagram.mermaid);
+    target.innerHTML = svg;
+    applyNodeStyles(diagram);
+    bindNodeClicks(diagram);
+  } catch (e) {
+    target.innerHTML = '<p style="color:#f7768e;padding:20px;">Mermaid render error: ' + e.message + '</p>';
+  }
+}
+
+function applyNodeStyles(diagram) {
+  if (!diagram.nodes) return;
+  const target = document.getElementById('mermaidTarget');
+  for (const [nodeId, info] of Object.entries(diagram.nodes)) {
+    if (!info.style) continue;
+    const el = target.querySelector(`[id*="flowchart-${nodeId}-"]`) ||
+               target.querySelector(`[id*="${nodeId}"]`) ||
+               target.querySelector(`g.node#${nodeId}`);
+    if (!el) continue;
+    const rect = el.querySelector('rect, polygon, circle, .label-container');
+    if (rect) rect.setAttribute('style', (rect.getAttribute('style') || '') + ';' + info.style);
+  }
+}
+
+function bindNodeClicks(diagram) {
+  if (!diagram.nodes) return;
+  const target = document.getElementById('mermaidTarget');
+  const tooltip = document.getElementById('tooltip');
+  for (const [nodeId, info] of Object.entries(diagram.nodes)) {
+    const el = findNodeElement(target, nodeId);
+    if (!el) continue;
+    el.style.cursor = 'pointer';
+    if (info.group) {
+      el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); navigateTo(info.group); });
+      el.addEventListener('mouseenter', (e) => { showTooltip(e, `Click to view: ${CONFIG.diagrams[info.group]?.title || info.group}`); });
+    } else if (info.link) {
+      el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); window.location.href = getEditorUrl(info.link); });
+      el.addEventListener('mouseenter', (e) => { showTooltip(e, info.link); });
+    }
+    el.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+  }
+}
+
+function findNodeElement(container, nodeId) {
+  const selectors = [
+    `[id*="flowchart-${nodeId}-"]`,
+    `[id*="-${nodeId}-"]`,
+    `g.node#${nodeId}`,
+    `[id$="-${nodeId}"]`
+  ];
+  for (const sel of selectors) {
+    const el = container.querySelector(sel);
+    if (el) return el;
+  }
+  const allNodes = container.querySelectorAll('g.node');
+  for (const n of allNodes) {
+    if (n.id && n.id.includes(nodeId)) return n;
+  }
+  return null;
+}
+
+function showTooltip(e, text) {
+  const tooltip = document.getElementById('tooltip');
+  tooltip.textContent = text;
+  tooltip.style.display = 'block';
+  tooltip.style.left = (e.clientX + 12) + 'px';
+  tooltip.style.top = (e.clientY - 8) + 'px';
+}
+
+function navigateTo(key) {
+  if (CONFIG.diagrams[key]) {
+    navHistory.push(currentDiagram);
+    renderDiagram(key);
+  }
+}
+
+function goBack() {
+  if (navHistory.length > 0) renderDiagram(navHistory.pop());
+}
+
+function goHome() {
+  navHistory = [];
+  renderDiagram('main');
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  mermaid.initialize({ startOnLoad: false, theme: next === 'dark' ? 'dark' : 'default', securityLevel: 'loose' });
+  renderDiagram(currentDiagram);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') goBack();
+  if (e.key === 'h' || e.key === 'H') goHome();
+});
+
+const initialTheme = CONFIG.theme || 'dark';
+document.documentElement.setAttribute('data-theme', initialTheme);
+mermaid.initialize({ startOnLoad: false, theme: initialTheme === 'dark' ? 'dark' : 'default', securityLevel: 'loose' });
+renderDiagram('main');
+</script>
+</body>
+</html>
